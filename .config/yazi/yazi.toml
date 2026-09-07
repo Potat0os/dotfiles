@@ -1,78 +1,77 @@
 #:schema https://yazi-rs.github.io/schemas/yazi.json
 
 [mgr]
-ratio = [1, 3, 4]
-sort_by = "natural"
+ratio          = [ 1, 3, 4 ]
+sort_by        = "natural"
 sort_dir_first = true
-show_hidden = true
+show_hidden    = true
+show_symlink   = true
+
+[preview]
+wrap            = "yes"
+cache_dir       = "/home/potato/.yazi_cache"
 
 [opener]
-folder = [
-  { run = 'hyprctl dispatch exec "[float; size 60% 60%; center 1] nemo" "$@"', orphan = true, desc = "nemo", for = "linux" },
-  { run = '''fish -c "nvim "$1""''', block = true, desc = "neovim", for = "linux" },
-  { run = 'kitty --detach nvim "$@"', orphan = true, desc = "neovim (detached)", for = "linux" },
-  { run = '''fish -c "lazygit -p "$1""''', block = true, desc = "lazygit", for = "linux" },
-  { run = 'code  "$@"', orphan = true, desc = "vscode", for = "linux" },
-  { run = 'kitty "$@"', orphan = true, desc = "kitty", for = "linux" },
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
+edit = [
+	{ run = "${EDITOR:-vi} %s", desc = "$EDITOR", for = "unix", block = true },  
+    { run = 'kitty --detach nvim "$@"', block = true, desc = "neovim (detached)", for = "linux" },  
+    { run = 'code  "$s"', orphan = true, desc = "vscode", for = "linux" },
+	{ run = "xdg-open %s1", orphan = true, desc = "xdg-open", for = "linux" },
 ]
-
-text = [
-  { run = '$EDITOR "$@"', block = true, desc = "$EDITOR", for = "linux" },
-  { run = 'nvim "$@"', block = true, desc = "neovim", for = "linux" },
-  { run = 'kitty --detach nvim "$@"', block = true, desc = "neovim (detached)", for = "linux" },
-  { run = 'code  "$@"', orphan = true, desc = "vscode", for = "linux" },
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
+play = [
+	{ run = "xdg-open %s1", desc = "Play", for = "linux", orphan = true },
+	{ run = "mediainfo %s1; echo 'Press enter to exit'; read _", block = true, desc = "Show media info", for = "unix" },
 ]
-
+open = [
+	{ run = "xdg-open %s1", desc = "Open", for = "linux" },
+]
 document = [
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'zathura "$@"', orphan = true, desc = "zathura", for = "linux" },
-  { run = 'libreoffice "$@"', orphan = true, desc = "libreoffice", for = "linux" },
-]
-
-image = [
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'qimgv "$@"', orphan = true, desc = "qimgv", for = "linux" },
-  { run = 'krita "$@"', orphan = true, desc = "krita", for = "linux" },
-  { run = 'satty --filename "$@"', orphan = true, desc = "satty", for = "linux" },
-]
-video = [
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
-]
-audio = [
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
-  { run = 'mpv "$@"', orphan = true, desc = "mpv", for = "linux" },
+  { run = 'xdg-open "$s"', orphan = true, desc = "xdg-open", for = "linux" },
+  { run = 'zathura "$s"', orphan = true, desc = "zathura", for = "linux" },
+  { run = 'libreoffice "$s"', orphan = true, desc = "libreoffice", for = "linux" },
 ]
 fallback = [
-  { run = 'xdg-open "$@"', orphan = true, desc = "xdg-open", for = "linux" },
+	{ run = "xdg-open %d1", desc = "Reveal", for = "linux" },
+	{ run = "clear; exiftool %s1; echo 'Press enter to exit'; read _", desc = "Show EXIF", for = "unix", block = true },
+]
+extract = [
+	{ run = "ya pub extract --list %s", desc = "Extract here" },
+]
+download = [
+	{ run = "ya emit download --open %S", desc = "Download and open" },
+	{ run = "ya emit download %S",        desc = "Download" },
+]
+trash = [
+	{ run = "ya pub trash-restore --list %S", desc = "Restore selected files" },
+	{ run = "ya pub trash-empty --list %S",   desc = "Empty trash bin" },
+]
+image = [
+  { run = 'satty --filename "$s"', orphan = true, desc = "satty", for = "linux" },
+  { run = 'krita "$s"', orphan = true, desc = "krita", for = "linux" },  
+  { run = 'xdg-open "$s"', orphan = true, desc = "xdg-open", for = "linux" },
+
 ]
 
 [open]
 rules = [
-  { url = "*/", use = "folder" },
+	{ mime = "folder/*", use = [ "edit", "open", "fallback" ] },
 
-  { mime = "text/*", use = "text" },
-  { mime = "image/*", use = "image" },
-  { mime = "video/*", use = "video" },
-  { mime = "application/octet-stream", use = "video" },
-  { mime = "audio/*", use = "audio" },
-  { mime = "inode/x-empty", use = "text" },
-  { mime = "application/json", use = "text" },
+	{ mime = "text/*", use = [ "edit", "fallback" ] },
 
-  { mime = "application/zip", use = "archive" },
-  { mime = "application/gzip", use = "archive" },
-  { mime = "application/x-bzip", use = "archive" },
-  { mime = "application/x-bzip2", use = "archive" },
-  { mime = "application/x-tar", use = "archive" },
-  { mime = "application/x-7z-compressed", use = "archive" },
-  { mime = "application/x-rar", use = "archive" },
-  { mime = "application/pdf", use = "document" },
-  { mime = "application/epub+zip", use = "document" },
-  { mime = "application/x-mobipocket-ebook", use = "document" },
+	{ mime = "image/*", use = [ "image", "open", "fallback" ] },
 
-  { mime = "*", use = "fallback" },
+	{ mime = "{audio,video}/*", use = [ "play", "fallback" ] },
+
+	{ mime = "application/{json,ndjson,javascript,wine-extension-ini}", use = [ "edit", "fallback" ] },
+
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [ "extract", "fallback" ] },
+
+	{ mime = "inode/empty", use = [ "edit", "fallback" ] },
+
+	{ mime = "trash/**", use = [ "open", "trash" ] },
+
+	# Fallback
+	{ url = "*", use = [ "open", "fallback" ] },
 ]
 
 [[plugin.prepend_fetchers]]
@@ -88,3 +87,90 @@ name = "*/"
 url = "*/"
 run = "git"
 group = "default"
+
+[plugin]
+fetchers = [
+	# MIME-type
+	{ url = "*/",         run = "mime.dir",    prio = "high", group = "mime" },
+	{ url = "local://*",  run = "mime.local",  prio = "high", group = "mime" },
+	{ url = "trash://*",  run = "mime.trash",  prio = "high", group = "mime" },
+	{ url = "remote://*", run = "mime.remote", prio = "high", group = "mime" },
+]
+spotters = [
+	# Multi-file
+	{ mime = "multi/*", run = "multi" },
+	# Folder
+	{ mime = "folder/*", run = "folder" },
+	# Code
+	{ mime = "text/*", run = "code" },
+	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
+	# Image
+	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
+	{ mime = "image/svg+xml", run = "svg" },
+	{ mime = "image/*", run = "image" },
+	# Video
+	{ mime = "video/*", run = "video" },
+	# Virtual file system
+	{ mime = "vfs/*", run = "vfs" },
+	# Trash
+	{ mime = "trash/**", run = "trash" },
+	# Error
+	{ mime = "null/*", run = "null" },
+	# Fallback
+	{ url = "*", run = "file" },
+	{ url = "*/", run = "file" },
+]
+preloaders = [
+	# Image
+	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
+	{ mime = "image/svg+xml", run = "svg" },
+	{ mime = "image/*", run = "image" },
+	# Video
+	{ mime = "video/*", run = "video" },
+	# PDF
+	{ mime = "application/pdf", run = "pdf" },
+	# Font
+	{ mime = "font/*", run = "font" },
+	{ mime = "application/ms-opentype", run = "font" },
+	# Trash
+	{ mime = "trash/**", run = "trash" },
+]
+previewers = [
+	{ mime = "folder/*", run = "folder" },
+	# Code
+	{ mime = "text/*", run = "code" },
+	{ mime = "application/{mbox,javascript,wine-extension-ini}", run = "code" },
+	# JSON
+	{ mime = "application/{json,ndjson}", run = "json" },
+	# Image
+	{ mime = "image/{avif,hei?,jxl}", run = "magick" },
+	{ mime = "image/svg+xml", run = "svg" },
+	{ mime = "image/*", run = "image" },
+	# Video
+	{ mime = "video/*", run = "video" },
+	# PDF
+	{ mime = "application/pdf", run = "pdf" },
+	# Archive
+#	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", run = "extract", "fallback"},
+	{ mime = "application/{debian*-package,redhat-package-manager,rpm,android.package-archive}", run = "archive" },
+	{ url = "*.{AppImage,appimage}", run = "archive" },
+	# Virtual Disk / Disk Image
+	{ mime = "application/{iso9660-image,qemu-disk,ms-wim,apple-diskimage}", run = "archive" },
+	{ mime = "application/virtualbox-{vhd,vhdx}", run = "archive" },
+	{ url = "*.{img,fat,ext,ext2,ext3,ext4,squashfs,ntfs,hfs,hfsx}", run = "archive" },
+	# Font
+	{ mime = "font/*", run = "font" },
+	{ mime = "application/ms-opentype", run = "font" },
+	# Empty file
+	{ mime = "inode/empty", run = "empty" },
+	# Virtual file system
+	{ mime = "vfs/*", run = "vfs" },
+	# Trash
+	{ mime = "trash/**", run = "trash" },
+	# Error
+	{ mime = "null/*", run = "null" },
+	# Fallback
+	{ url = "*", run = "file" },
+]
+
+

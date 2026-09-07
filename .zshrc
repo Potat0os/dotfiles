@@ -53,3 +53,7 @@ eval "$(zoxide init zsh)"
 
 # Created by `pipx` on 2025-10-12 14:27:52
 export PATH="$PATH:/home/potato/.local/bin"
+
+export XDG_CONFIG_HOME="/home/potato/.config/"
+
+export EDITOR="nvim"
