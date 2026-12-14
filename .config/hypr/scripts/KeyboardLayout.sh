@@ -5,7 +5,7 @@
 #  License: GNU GPLv3
 #  SPDX-License-Identifier: GPL-3.0-or-later
 # ==================================================
-# This is for changing kb_layouts. Set kb_layouts in "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/UserConfigs/UserSettings.conf"
+# This is for changing kb_layouts. Set kb_layouts in "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/UserConfigs/user_settings.lua"
 
 notif_icon="${XDG_CONFIG_HOME:-$HOME/.config}/swaync/images/ja.png"
 SCRIPTSDIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts"
@@ -89,8 +89,8 @@ if ! get_current_layout_info; then
   echo "Could not get current layout information." >&2
   echo "There might not be any keyboards available, \
     or some were unnecessarily set as ignored." >&2
-  #notify-send -u low -t 2000 'kb_layout' " Error:" " Layout change failed"
-  echo "Exiting $0 $@" >&2
+  notify-send -u low -t 2000 'kb_layout' " Error:" " Layout change failed"
+  echo "Exiting $0 $*" >&2
   exit 1
 fi
 
@@ -112,11 +112,11 @@ elif [[ "$1" == "switch" ]]; then
 
   # Execute layout change and notify
   if ! change_layout; then
-#    notify-send -u low -t 2000 'kb_layout' " Error:" " Layout change failed"
+    notify-send -u low -t 2000 'kb_layout' " Error:" " Layout change failed"
     echo "Layout change failed." >&2
     exit 1
   else
-    #notify-send -u low -i "$notif_icon" " kb_layout: $new_layout${new_variant:+($new_variant)}"
+    notify-send -u low -i "$notif_icon" " kb_layout: $new_layout${new_variant:+($new_variant)}"
     echo "Layout change notification sent."
   fi
 else

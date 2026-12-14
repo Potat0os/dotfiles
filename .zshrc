@@ -25,7 +25,7 @@ alias trash='trash-put'
 alias msbah='fastfetch'
 alias yt='yt-dlp'
 alias ytmp3='yt -x --audio-format mp3'
-alias sudokms='shutdown -h now'
+alias sudo kms='shutdown -h now'
 
 # Canceled command so you dont shoot your self in the foot
 #alias sudo rm='echo "Are you retarted ? use trash"; false'

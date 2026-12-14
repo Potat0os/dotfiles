@@ -1,0 +1,42 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+// ### TOP Simple ## //
+
+{
+"include": [
+  "$HOME/.config/hypr/waybar/Modules",
+  "$HOME/.config/hypr/waybar/ModulesWorkspaces",
+  "$HOME/.config/hypr/waybar/ModulesCustom",
+  "$HOME/.config/hypr/waybar/ModulesGroups",
+  "$HOME/.config/hypr/waybar/UserModules",
+  ],
+"layer": "top", 
+"position": "top", 
+//"mode": "dock",
+"exclusive": true,
+"passthrough": false,
+"gtk-layer-shell": true,
+"margin-left": 6,
+"margin-right": 6,
+"margin-top": 2,
+
+"modules-left": [	
+	"custom/menu", 
+	"hyprland/workspaces#rw",
+	"mpris",
+	"tray", 
+	],
+    
+"modules-center": [
+	"idle_inhibitor",
+	"clock#2",
+	"group/notify",
+    "hyprland/language",
+	],
+    
+"modules-right": [  
+	"battery",
+ 	"group/audio", 
+	"custom/power",
+	],
+}
+

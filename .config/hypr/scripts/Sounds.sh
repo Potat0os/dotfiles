@@ -13,8 +13,8 @@ mute=false          # Set to true to mute the system sounds.
 directSoundDir="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/sounds"
 
 # Mute individual sounds here.
-muteScreenshots=true
-muteVolume=true
+muteScreenshots=false
+muteVolume=false
 
 # Exit if the system sounds are muted.
 if [[ "$mute" = true ]]; then

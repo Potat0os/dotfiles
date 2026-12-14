@@ -10,10 +10,10 @@
 IFS=$'\n\t'
 
 # Define directories
-waybar_layouts="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/configs"
-waybar_config="${XDG_CONFIG_HOME:-$HOME/.config}/waybar/config"
+waybar_layouts="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/waybar/configs"
+waybar_config="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/waybar/config"
 SCRIPTSDIR="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts"
-rofi_config="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/config-waybar-layout.rasi"
+rofi_config="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/rofi/config-waybar-layout.rasi"
 msg=' 🎌 NOTE: Some waybar LAYOUT NOT fully compatible with some STYLES'
 
 # Apply selected configuration
@@ -44,6 +44,7 @@ main() {
     done
 
     # Launch rofi with the annotated list, pre‑selecting the active row
+    "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts/RofiFocusedWallpaperLink.sh" >/dev/null 2>&1 || true
     choice=$(printf '%s\n' "${options[@]}" \
         | rofi -i -dmenu \
                -config "$rofi_config" \
@@ -59,7 +60,7 @@ main() {
 
     case "$choice" in
         "no panel")
-            pgrep -x "waybar" && pkill waybar || true
+            pgrep -x "waybar" && { pkill -INT -x waybar || true; sleep 0.2; pkill -9 -x waybar || true; systemctl --user stop waybar.service >/dev/null 2>&1 || true; }
             ;;
         *)
             apply_config "$choice"
