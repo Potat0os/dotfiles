@@ -15,3 +15,7 @@
 --     monitor = "eDP-1",
 --     layout = "dwindle",
 -- })
+hl.workspace_rule({ workspace = "8", monitor = "eDP-1", layout = "scrolling" })
+hl.workspace_rule({ workspace = "5", monitor = "eDP-1", layout = "dwindle" })
+hl.workspace_rule({ workspace = "7", monitor = "eDP-1", layout = "master" })
+hl.workspace_rule({ workspace = "2", monitor = "eDP-1", layout = "dwindle" })

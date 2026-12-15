@@ -138,3 +138,232 @@ bind(
   exec_cmd("$HOME/.config/hypr/scripts/DisplayProfile.sh -- Work"),
   { description = "Display layouts: apply the layout named Work" }
 )
+
+--------------------
+-- Potato's Binds --
+--------------------
+
+-- Rebinds
+
+unbind(
+  "SUPER",
+  "D",
+  exec_cmd(
+    "pkill rofi || true; $HOME/.config/hypr/scripts/RofiFocusedWallpaperLink.sh >/dev/null 2>&1 || true; rofi -show drun -modi drun,filebrowser,run,window -config $HOME/.config/hypr/rofi/config.rasi"
+  ),
+  { description = "app launcher" }
+)
+
+unbind("SUPER", "A", exec_cmd("$HOME/.config/hypr/scripts/OverviewToggle.sh"), { description = "desktop overview" })
+unbind("SUPER", "S", exec_cmd("$HOME/.config/hypr/scripts/RofiSearch.sh"), { description = "web search" })
+
+bind(
+  "SUPER",
+  "A",
+  exec_cmd(
+    "pkill rofi || true; $HOME/.config/hypr/scripts/RofiFocusedWallpaperLink.sh >/dev/null 2>&1 || true; rofi -show drun -modi drun,filebrowser,run,window -config $HOME/.config/hypr/rofi/config.rasi"
+  ),
+  { description = "app launcher" }
+)
+
+bind("SUPER", "S", exec_cmd("$HOME/.config/hypr/scripts/OverviewToggle.sh"), { description = "desktop overview" })
+
+------------------
+
+unbind("SUPER", "C", exec_cmd("$HOME/.config/hypr/scripts/rofi-ssh-menu.sh"), { description = "SSH session manager" })
+bind("SUPER", "C", exec_cmd("$HOME/.config/hypr/UserScripts/RofiCalc.sh"), { description = "calculator" })
+
+unbind(
+  "SUPER",
+  "T",
+  exec_cmd("$HOME/.config/hypr/scripts/ThemeChanger.sh"),
+  { description = "Global theme switcher using Wallust" }
+)
+-- A keybind to toggle turning off and on
+hl.device({
+    name = "elan0710:00-04f3:30ed-touchpad",
+    enabled = false,
+})
+-- this ^ is place holder
+
+unbind("SUPER ALT", "V", exec_cmd("$HOME/.config/hypr/scripts/ClipManager.sh"), { description = "clipboard manager" })
+bind("SUPER", "V", exec_cmd("$HOME/.config/hypr/scripts/ClipManager.sh"), { description = "clipboard manager" })
+
+
+unbind(
+  "SUPER CTRL",
+  "W",
+  exec_cmd("$HOME/.config/hypr/scripts/RofiWlogoutTheme.sh"),
+  { description = "wlogout theme selector" }
+)
+bind("SUPER CTRL", "W", exec_cmd("$HOME/.config/hypr/scripts/WallpaperSelect.sh"), { description = "select wallpaper" })
+
+unbind("SUPER", "W", exec_cmd("$HOME/.config/hypr/scripts/WallpaperSelect.sh"), { description = "select wallpaper" })
+unbind("SUPER", "SPACE", dispatch("togglefloating", ""), { description = "Float current window" })
+bind("SUPER", "w", dispatch("togglefloating", ""), { description = "Float current window" })
+
+unbind(
+  "SUPER",
+  "N",
+  exec_cmd("$HOME/.config/hypr/scripts/Hyprsunset.sh toggle"),
+  { description = "Toggle Hyprsunset - night light" }
+)
+bind(
+  "SUPER CTRL",
+  "N",
+  exec_cmd("$HOME/.config/hypr/scripts/Hyprsunset.sh toggle"),
+  { description = "Toggle Hyprsunset - night light" }
+)
+
+unbind("SUPER", "k", function()
+  layout_cycle("previous")
+end, { description = "cycle previous (layout-aware)" })
+unbind(
+  "ALT",
+  "Shift_L",
+  exec_cmd("$HOME/.config/hypr/scripts/KeyboardLayout.sh switch"),
+  { description = "switch keyboard layout globally", locked = true }
+)
+
+bind(
+  "SUPER",
+  "K",
+  exec_cmd("$HOME/.config/hypr/scripts/KeyboardLayout.sh switch"),
+  { description = "switch keyboard layout globally", locked = true }
+)
+
+unbind("CTRL ALT", "L", exec_cmd("$HOME/.config/hypr/scripts/LockScreen.sh"), { description = "lock screen" })
+bind("SUPER", "L", exec_cmd("$HOME/.config/hypr/scripts/LockScreen.sh"), { description = "lock screen" })
+
+unbind("SUPER SHIFT", "N", exec_cmd("swaync-client -t -sw"), { description = "notification panel" })
+bind("SUPER", "N", exec_cmd("swaync-client -t -sw"), { description = "notification panel" })
+
+unbind("SUPER", "j", function()
+  layout_cycle("next")
+end, { description = "cycle next (layout-aware)" })
+unbind("SUPER SHIFT", "I", dispatch("layoutmsg", "togglesplit"), { description = "toggle split (dwindle)" })
+bind("SUPER", "J", dispatch("layoutmsg", "togglesplit"), { description = "toggle split (dwindle)" })
+
+
+unbind("SUPER", "M", hl.dsp.layout("splitratio 0.3"), { description = "set split ratio 0.3" })
+unbind("SUPER SHIFT", "M", exec_cmd("$HOME/.config/hypr/UserScripts/RofiBeats.sh"), { description = "online music" })
+bind("SUPER", "M", exec_cmd("$HOME/.config/hypr/UserScripts/RofiBeats.sh"), { description = "online music" })
+
+-- Newbinds
+bind("SUPER SHIFT", "T", exec_cmd("thunar"), { description = "opens thunar" })
+
+-- Unbinds
+unbind("SUPER ALT", "C", exec_cmd("$HOME/.config/hypr/UserScripts/RofiCalc.sh"), { description = "calculator" })
+unbind("SUPER", "H", exec_cmd("$HOME/.config/hypr/scripts/KeyHints.sh"), { description = "help / cheat sheet" })
+unbind("SUPER ALT", "E", exec_cmd("$HOME/.config/hypr/scripts/RofiEmoji.sh"), { description = "emoji menu" })
+unbind(
+  "SUPER CTRL",
+  "K",
+  exec_cmd("$HOME/.config/hypr/scripts/Kitty_themes.sh"),
+  { description = "Kitty theme selector" }
+)
+unbind(
+  "SUPER CTRL",
+  "R",
+  exec_cmd("$HOME/.config/hypr/scripts/RofiThemeSelector.sh"),
+  { description = "rofi theme selector" }
+)
+unbind(
+  "SUPER CTRL SHIFT",
+  "R",
+  exec_cmd("pkill rofi || true && $HOME/.config/hypr/scripts/RofiThemeSelector-modified.sh"),
+  { description = "rofi theme selector (modified)" }
+)
+unbind(
+  "SUPER CTRL",
+  "G",
+  exec_cmd("$HOME/.config/hypr/scripts/Ghostty_themes.sh"),
+  { description = "Ghostty theme selector" }
+)
+unbind(
+  "SUPER SHIFT",
+  "B",
+  exec_cmd("$HOME/.config/hypr/UserScripts/RainbowBorders-low-cpu.sh  --run-once"),
+  { description = "Set static Rainbow Border" }
+)
+unbind(
+  "ALT SHIFT",
+  "S",
+  exec_cmd("$HOME/.config/hypr/scripts/hyprshot.sh -m region -o $HOME/Pictures/Screenshots"),
+  { description = "Hyprshot Screen Capture" }
+)
+unbind(
+  "SUPER ALT",
+  "SPACE",
+  exec_cmd("$HOME/.config/hypr/scripts/Float-all-Windows.sh"),
+  { description = "Float all windows" }
+)
+unbind("SUPER CTRL", "SPACE", function()
+  local actions = rawget(_G, "KOOLDOTS_WINDOW_ACTIONS")
+  if actions and actions.same_size_floating then
+    actions.same_size_floating()
+  end
+end, { description = "Float all windows same size" })
+unbind("SUPER ALT", "mouse_down", function()
+  local factor = (hl and hl.get_config and (hl.get_config("cursor.zoom_factor") or hl.get_config("cursor:zoom_factor")))
+    or 1.0
+  if factor < 1.0 then
+    factor = 1.0
+  end
+  local new_factor = factor * 1.5
+  if new_factor > 16.0 then
+    new_factor = 16.0
+  end
+  if hl and hl.config then
+    hl.config({ cursor = { zoom_factor = new_factor } })
+  end
+end, { description = "zoom in" })
+unbind("SUPER ALT", "mouse_up", function()
+  local factor = (hl and hl.get_config and (hl.get_config("cursor.zoom_factor") or hl.get_config("cursor:zoom_factor")))
+    or 1.0
+  local new_factor = factor / 1.5
+  if new_factor < 1.0 then
+    new_factor = 1.0
+  end
+  if hl and hl.config then
+    hl.config({ cursor = { zoom_factor = new_factor } })
+  end
+end, { description = "zoom out" })
+unbind("SUPER CTRL", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarStyles.sh"), { description = "waybar styles menu" })
+unbind("SUPER ALT", "B", exec_cmd("$HOME/.config/hypr/scripts/WaybarLayout.sh"), { description = "waybar layout menu" })
+unbind(
+  "SUPER SHIFT",
+  "W",
+  exec_cmd("$HOME/.config/hypr/scripts/WallpaperEffects.sh"),
+  { description = "wallpaper effects" }
+)
+unbind(
+  "CTRL ALT",
+  "W",
+  exec_cmd("$HOME/.config/hypr/UserScripts/WallpaperRandom.sh"),
+  { description = "random wallpaper" }
+)
+unbind("SUPER SHIFT", "A", exec_cmd("$HOME/.config/hypr/scripts/Animations.sh"), { description = "animations menu" })
+unbind(
+  "SHIFT",
+  "Alt_L",
+  exec_cmd("$HOME/.config/hypr/scripts/Tak0-Per-Window-Switch.sh"),
+  { description = "switch keyboard layout per-window", locked = true }
+)
+unbind(
+  "SHIFT",
+  "Alt_R",
+  exec_cmd("$HOME/.config/hypr/scripts/Tak0-Per-Window-Switch.sh"),
+  { description = "switch keyboard layout per-window", locked = true }
+)
+unbind(
+  "SUPER SHIFT",
+  "O",
+  exec_cmd("$HOME/.config/hypr/scripts/ZshChangeTheme.sh"),
+  { description = "change oh-my-zsh theme" }
+)
+unbind("SUPER CTRL", "D", dispatch("layoutmsg", "removemaster"), { description = "remove master" })
+unbind("SUPER", "I", dispatch("layoutmsg", "addmaster"), { description = "add master" })
+unbind("SUPER CTRL", "Return", dispatch("layoutmsg", "swapwithmaster"), { description = "swap with master" })
+unbind("SUPER", "P", dispatch("pseudo", ""), { description = "toggle pseudo (dwindle)" })
+

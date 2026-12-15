@@ -245,7 +245,7 @@ local function apply_laptop_monitor_layout(trigger_refresh)
   -- wildcard rules are Hyprland's own fallback chain, not per-output defaults.
   local user_configs = monitor_configs.user
   local get_monitor_config = monitor_configs.get
-  local default_fallback = user_configs[""] or user_configs["*"] or { mode = "preferred", position = "auto", scale = "auto" }
+  local default_fallback = user_configs[""] or user_configs["*"] or { mode = "preferred", position = "auto", scale = "1" }
 
   if #externals > 0 then
     -- External display(s) connected
@@ -343,13 +343,4 @@ end)
 
 hl.bind("switch:off:Lid Switch", function()
   apply_laptop_monitor_layout(true)
-end)local touchpad_active = false
-
--- Toggle Touchpad
-hl.bind("SUPER + T", function()
-    touchpad_active = not touchpad_active
-    hl.device({
-        name = "elan0710:00-04f3:30ed-touchpad",
-        enabled = touchpad_active,
-    })
 end)

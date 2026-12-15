@@ -16,3 +16,10 @@
 --     position = "auto",
 --     scale = "1",
 -- })
+
+hl.monitor({
+    output = "eDP-1",
+    mode = "preferred",
+    scale = "1",
+    position = "auto",
+})
