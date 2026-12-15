@@ -192,8 +192,14 @@ apply_window_rule({
 
 apply_window_rule({
     name = " Virt manager ",
-    match = { class= "virt-manager"},
-    workspace= "6 silent",
+    match = { class= "^(virt-manager)$" },
+    workspace = "6 silent",
+})
+
+apply_window_rule({
+    name = " Virt manager ig",
+    match = { class= "^(.virt-manager-wrapped)$" },
+    workspace = "6 silent",
 })
 
 apply_window_rule({
@@ -208,6 +214,32 @@ apply_window_rule({
     workspace = "3 silent",
 })
 
+apply_window_rule({
+    name = " Put games in workspace 2 ",
+    match = { title = "^Minecraft*" },
+    workspace = 2
+})
+
+apply_window_rule({
+    name = " Osu no no sharescreen",
+    match = { class= "sh.ppy.osu" },
+    fullscreen= true,
+    no_screen_share = true,
+})
+
+apply_window_rule({
+    name = " (Create New Archive) window being centered ",
+    match = { title= "Create a new archive" },
+    float = true,
+    center = true,
+    size = "(monitor_w*0.6) (monitor_h*0.6)",
+})
+
+apply_window_rule({
+    name = " CB Servers = window 8 ",
+    match = { class= "CB Servers" },
+    workspace = "8 silent",
+})
 
 
 
